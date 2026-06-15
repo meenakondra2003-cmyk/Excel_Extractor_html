@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Spec Extractor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="static/css/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <div class="header">
+          <div class="logo">SITHA</div>
+          <div>
+            <h1>Product Spec Extractor</h1>
+            <p class="lead">Upload an Excel file or ZIP archive and download validated outputs.</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Message Container -->
+        <div id="status-message" class="message" style="display: none;"></div>
+
+        <!-- Dynamic Uploaded File Container -->
+        <div id="uploaded-file-info" class="message" style="display: none;">
+          <strong>Uploaded file:</strong> <span id="uploaded-name-span"></span>
+        </div>
+
+        <!-- Dynamic Download Links Container -->
+        <div id="download-links-info" class="message" style="display: none;">
+          <strong>Processed <span id="download-count-span">0</span> file(s).</strong>
+          <ul id="download-links-list"></ul>
+        </div>
+
+        <!-- Dynamic Errors Container -->
+        <div id="errors-info" class="message" style="display: none; background: #fff1f2; border-color: #fecdd3; color: #991b1b;">
+          <strong>Errors:</strong>
+          <ul id="errors-list"></ul>
+        </div>
+
+        <form id="upload-form" method="post" enctype="multipart/form-data">
+          <label for="input_file">Input file (.xlsx or .zip)</label>
+          <div class="input-row">
+            <input type="file" name="input_file" id="input_file" accept=".xlsx,.zip" required>
+          </div>
+
+          <label for="output_name">Output filename</label>
+          <div class="input-row">
+            <input type="text" name="output_name" id="output_name" value="Product_Specifications.xlsx">
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:12px">
+            <button class="primary" type="submit">Run Extraction</button>
+            <button class="secondary" type="button" id="reset_button">Reset</button>
+          </div>
+          <div id="processing-status" class="message" style="display:none; margin-top: 12px;">
+            Processing your upload, please wait...
+          </div>
+        </form>
+
+      </div>
+    </div>
+    
+    <!-- External libraries for Excel and ZIP parsing in browser -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="static/js/main.js"></script>
+  </body>
+</html>
